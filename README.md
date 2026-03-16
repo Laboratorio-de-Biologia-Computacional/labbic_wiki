@@ -1,4 +1,4 @@
-![labbic banner](https://github.com/Laboratorio-de-Biologia-Computacional/labbic_wiki/blob/main/images/Banner%20twitter.png)
+![labbic banner](https://github.com/Laboratorio-de-Biologia-Computacional/labbic_wiki/blob/main/images/banner-twitter.png)
 
 # labbic_wiki
 
