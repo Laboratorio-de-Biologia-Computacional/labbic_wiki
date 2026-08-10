@@ -106,7 +106,7 @@ python3 okf/tools/generate_viewer.py okf okf-visor.html
    ```
 
    (esto NO hace push: tú revisas antes).
-3. Valida la capa de conocimiento: `python3 okf_lint.py okf`.
+3. Valida la capa de conocimiento: `python3 okf/tools/okf_lint.py okf`.
 4. Revisa (`git log --oneline -3`) y haz `git push`.
 
 ## Sobre el GitLab del lab

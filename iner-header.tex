@@ -1,0 +1,15 @@
+% Formato oficial INER — replica plantilla_general.tex (labbic/iner-admin)
+\usepackage{fontspec}
+\setmainfont{NotoSans-Regular.ttf}[
+  Path=/Users/yibm/Documents/GitHub/labbic/iner-admin/Fonts/NotoSans/ ,
+  BoldFont=NotoSans-Bold.ttf ,
+  ItalicFont=NotoSans-Italic.ttf ,
+  BoldItalicFont=NotoSans-BoldItalic.ttf ,
+  Ligatures=NoCommon ]   % NotoSans mapea mal la ligadura fl (flujo -> glifo erroneo)
+\usepackage{graphicx}
+\usepackage{draftwatermark}
+\SetWatermarkText{\includegraphics[width=\paperwidth]{/Users/yibm/Documents/GitHub/labbic/iner-admin/Hojas_membretadas/HojaMembretadaINER_Carta.pdf}}
+\SetWatermarkAngle{0}
+\SetWatermarkScale{1}
+\SetWatermarkHorCenter{0.5\paperwidth}
+\SetWatermarkVerCenter{0.5\paperheight}
