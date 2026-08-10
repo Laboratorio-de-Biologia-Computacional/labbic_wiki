@@ -81,14 +81,20 @@ público (por ejemplo, GEO o SRA) cuando ya está publicado.
 
 OKF es una carpeta `okf/` con notas en markdown. Cada nota empieza con un pequeño
 bloque de metadatos y su único campo obligatorio es `type` (por ejemplo `Dataset`,
-`Pipeline`, `Analysis`). Las notas se enlazan entre sí formando un grafo. Para
-comprobar que tu `okf/` está bien hecho:
+`Pipeline`, `Analysis`). Las notas se enlazan entre sí formando un grafo.
+
+Las herramientas OKF vienen **incluidas en el propio repositorio** (en `okf/tools/`),
+así que no tienes que instalar nada. Para comprobar que tu `okf/` está bien hecho:
 
 ```bash
-python3 okf_lint.py okf     # debe decir: CONFORMANT
+python3 okf/tools/okf_lint.py okf     # debe decir: CONFORME
 ```
 
-Puedes ver el grafo de forma visual abriendo `okf-visor.html` en el navegador.
+Para ver el grafo de forma visual, genera el visor y ábrelo en el navegador:
+
+```bash
+python3 okf/tools/generate_viewer.py okf okf-visor.html
+```
 
 # 7. Tu flujo diario
 
@@ -115,7 +121,7 @@ existir antes en el GitLab web, en el grupo correcto (`labbic/<rol>/<proyecto>`)
 - [ ] Nombre `proyecto-<tema>-<iniciales>` en kebab-case.
 - [ ] Estructura de carpetas estándar (ver sección 2).
 - [ ] `README.md` bilingüe y las tres licencias.
-- [ ] `okf/` con `index.md` y `log.md`, validado con `okf_lint.py`.
+- [ ] `okf/` con `index.md` y `log.md`, validado con `okf/tools/okf_lint.py`.
 - [ ] Datos crudos en el NAS/servidor, nunca en git.
 - [ ] `CITATION.cff` con tus datos y ORCID.
 

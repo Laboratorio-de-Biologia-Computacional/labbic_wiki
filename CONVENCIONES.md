@@ -110,9 +110,11 @@ nodos → CC-BY-4.0.
   archivos forman el **grafo de conocimiento**.
 - Metadatos prefijados: `dc:` (Dublin Core) + `schema:`/`bioschemas:` +
   `ontology:` (CURIEs resolvibles vía `https://bioregistry.io/PREFIJO:ID`).
-- Herramientas (repo `software/open-knowledge-format/`):
-  - `okf_lint.py okf` — valida conformidad (**debe salir CONFORMANT**, 0 errores).
-  - `generate_viewer.py okf okf-visor.html` — genera visor interactivo offline.
+- Herramientas **vendorizadas en `okf/tools/`** de cada proyecto (autocontenido;
+  no hay que instalar nada). Fuente única de verdad para actualizarlas: el repo
+  `software/open-knowledge-format/`.
+  - `python3 okf/tools/okf_lint.py okf` — valida conformidad (**debe salir CONFORME**).
+  - `python3 okf/tools/generate_viewer.py okf okf-visor.html` — genera el visor.
 
 ---
 
@@ -132,7 +134,7 @@ nodos → CC-BY-4.0.
 
 1. Editar en la **copia de trabajo** `~/Desktop/<proyecto>`.
 2. `./sync-to-primary.sh "mensaje"` → rsync al primario + commit (**sin push**).
-3. Validar OKF: `python3 okf_lint.py okf`.
+3. Validar OKF: `python3 okf/tools/okf_lint.py okf`.
 4. Revisar (`git log --oneline -3`) y `git push`.
 
 **GitLab del lab:** usar **HTTPS** (el SSH/puerto 22 no responde). Autenticación =

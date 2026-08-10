@@ -90,7 +90,7 @@ El helper crea las dos capas en `~/Desktop/<slug>`:
 El entorno no puede: (1) crear directorios `.git`; (2) escribir el nombre literal
 `sync-to-primary.sh` (queda como `_sync-to-primary.sh.txt`); (3) acceder a
 `~/Documents/GitHub/`. Esos pasos van en `terminal_commands` e incluyen la
-validación `okf_lint.py okf` y el alta del doble remoto (GitLab + GitHub).
+validación `okf/tools/okf_lint.py okf` y el alta del doble remoto (GitLab + GitHub).
 
 # 6. Licenciamiento estratificado
 
@@ -121,9 +121,19 @@ Core/schema.org/ontologías), Reusable (licencia CC0).
   `OpenQuestion`, `Metric`.
 - Metadatos prefijados: `dc:` (Dublin Core) + `schema:`/`bioschemas:` +
   `ontology:` (CURIEs resolvibles vía `https://bioregistry.io/PREFIJO:ID`).
-- Herramientas (repo `software/open-knowledge-format/`): `okf_lint.py okf` (valida
-  conformidad; debe salir CONFORMANT) y `generate_viewer.py okf okf-visor.html`
-  (visor interactivo offline).
+- Herramientas: `okf_lint.py okf` (valida conformidad; debe salir CONFORME) y
+  `generate_viewer.py okf okf-visor.html` (visor interactivo offline).
+
+## 8.1 Distribución de herramientas (gobernanza)
+
+Modelo **vendorizado**: cada proyecto incluye las herramientas OKF en `okf/tools/`,
+de modo que cualquier colaborador que clone el repo puede validar/visualizar sin
+instalar nada (`python3 okf/tools/okf_lint.py okf`). El scaffold las copia desde la
+**fuente única de verdad**, el repo `software/open-knowledge-format/`, que debe
+mantenerse versionado. En cambio, **el skill `proyecto-labbic` (scaffolder) es
+admin-only**: solo Yalbi lo corre para armar proyectos; los colaboradores no lo
+necesitan. Nota de implementación: el readme de `okf/tools/` se escribe como `.txt`
+porque `okf_lint.py` valida todo `*.md` bajo `okf/` como nodo.
 
 # 9. Reglas de cross-link entre capas
 
