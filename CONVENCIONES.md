@@ -1,156 +1,179 @@
-# Convenciones de proyectos — LABBIC (INER)
-
-**Laboratorio de Biología Computacional, INER — Dra. Yalbi Itzel Balderas-Martínez**
-
-Documento de contexto para colaboradores. Describe el estándar con el que se arma,
-versiona y publica cualquier proyecto del lab. El estándar está automatizado en el
-skill `proyecto-labbic` (`scaffold_project(...)`), pero aquí están las reglas para
-entenderlas y aplicarlas a mano.
-
+---
+title: "Convenciones de proyectos del LABBIC"
+subtitle: "Laboratorio de Biología Computacional, INER"
+author: "Dra. Yalbi Itzel Balderas-Martínez"
+date: "23 de diciembre de 2026"
+lang: es-MX
 ---
 
-## 1. Modelo de dos capas
+Este documento reúne las reglas con que se organiza, versiona y publica un proyecto
+del laboratorio. El skill `proyecto-labbic` crea proyectos nuevos con estas reglas;
+aquí se describen para entenderlas y aplicarlas a mano.
 
-Todo proyecto tiene **dos capas complementarias**:
+# 1. Modelo de dos capas
 
-| Capa | Qué es | Dónde | Responde |
-|------|--------|-------|----------|
-| **Esqueleto reproducible** | Estructura + código + entorno + orquestación + licencias + citación. Alineado a **Noble (2009)**, **Research Compendium** (Marwick et al.) y **FAIR**. | raíz del repo | *¿cómo se ejecuta y reproduce?* |
-| **Capa de conocimiento (OKF)** | **Open Knowledge Format v0.1**: grafo de markdown con metadatos (Dublin Core + schema.org/Bioschemas + ontologías). Estándar propio del lab. **Obligatorio.** | `okf/` | *¿qué significa?* |
+Todo proyecto tiene dos capas complementarias:
 
----
+| Capa | Contenido | Ubicación | Pregunta que responde |
+|:-----------|:-----------------------|:-----------|:-----------------|
+| Esqueleto reproducible | Estructura, código, entorno, orquestación, licencias y citación | raíz del repositorio | ¿Cómo se ejecuta y se reproduce? |
+| Conocimiento (OKF) | Notas en markdown con metadatos, enlazadas entre sí | `okf/` | ¿Qué significa? |
 
-## 2. Estructura de carpetas
+El esqueleto se alinea a Noble (2009), al Research Compendium (Marwick y
+colaboradores) y a los principios FAIR. OKF (Open Knowledge Format) es el formato
+propio del laboratorio; usa Dublin Core, schema.org, Bioschemas y ontologías. La
+carpeta `okf/` es obligatoria en todo proyecto.
+
+# 2. Estructura de carpetas
 
 ```
 <proyecto>/
-├── README.md            # bilingüe ES/EN
-├── LICENSE              # MIT — código
-├── LICENSE-data         # CC0-1.0 — datos/metadatos
-├── LICENSE-docs         # CC-BY-4.0 — texto/figuras/conocimiento
-├── CITATION.cff         # citación (generada desde okf/index.md)
+├── README.md            # bilingüe, español e inglés
+├── LICENSE              # MIT: código
+├── LICENSE-data         # CC0-1.0: datos y metadatos
+├── LICENSE-docs         # CC-BY-4.0: texto, figuras y conocimiento
+├── CITATION.cff         # cómo citar el proyecto
 ├── .gitignore
-├── data/{raw,processed} # NO versionado (NAS + servidor)
-├── metadata/            # sample_sheet.tsv — SÍ versionado
+├── data/{raw,processed} # no se versiona (NAS y servidor)
+├── metadata/            # sample_sheet.tsv; sí se versiona
 ├── scripts/{bash,python,R}
-├── workflow/            # Snakefile — orquestador
-├── containers/          # Apptainer.def (imágenes .sif NO versionadas)
-├── envs/                # entornos conda .yml (+ lock)
+├── workflow/            # Snakefile
+├── containers/          # Apptainer.def (los .sif no se versionan)
+├── envs/                # entornos conda .yml
 ├── results/{qc,tables,figures}   # solo archivos pequeños
-├── docs/                # anteproyecto, notas, planes
-├── reference/           # genomas/BD pesadas, NO versionado
-└── okf/                 # CAPA DE CONOCIMIENTO (obligatoria)
-    ├── index.md · log.md          # nombres reservados
-    ├── datasets/                  # nodos Dataset  (CC0-1.0)
-    ├── pipelines/                 # nodos Pipeline (↔ reglas Snakefile)
-    ├── analyses/                  # nodos Analysis (CC-BY-4.0)
-    ├── concepts/                  # CellIdentity / OpenQuestion
-    └── metrics/                   # nodos Metric
+├── docs/                # anteproyecto, notas, bitácoras
+├── reference/           # genomas y bases pesadas; no se versiona
+└── okf/                 # capa de conocimiento, obligatoria
+    ├── index.md, log.md # nombres reservados
+    ├── datasets/        # nodos Dataset (CC0-1.0)
+    ├── pipelines/       # nodos Pipeline (reglas del Snakefile)
+    ├── analyses/        # nodos Analysis (CC-BY-4.0)
+    ├── concepts/        # nodos CellIdentity y OpenQuestion
+    ├── metrics/         # nodos Metric
+    └── tools/           # okf_lint.py y generate_viewer.py
 ```
 
----
+# 3. Nombres
 
-## 3. Nomenclatura y casing
+No se usa camelCase, ni espacios ni acentos en nombres de archivo.
 
-**No se usa camelCase.** Reglas por nivel:
+| Elemento | Convención | Ejemplo |
+|:-------------------|:-----------------------|:-----------------------------|
+| Repositorio | kebab-case | `proyecto-resistencia-bacteriana-ecruz` |
+| Entorno conda | kebab-case | `qc-nanopore.yml` |
+| Guiones del pipeline | número y kebab-case | `20-qc-nanoplot.sh` |
+| Módulos de Python que se importan | snake_case | `okf_lint.py` |
+| Figuras, tablas y documentos | kebab-case | `fig1-expresion-global.png` |
+| Bitácoras | fecha y tema | `bitacora-2026-12-23-estandar.md` |
+| Archivos de la raíz | mayúsculas | `README.md`, `LICENSE` |
+| Variables de configuración en bash | UPPER_SNAKE_CASE | `SAMPLE_SHEET` |
+| Columnas de tablas | snake_case | `sample_id`, `run_date` |
 
-| Nivel | Convención | Ejemplo |
-|-------|-----------|---------|
-| Repositorio / proyecto | `kebab-case` | `proyecto-resistencia-bacteriana-ecruz` |
-| Entorno conda | `kebab-case` | `qc-nanopore.yml` |
-| Carpetas | `lowercase` / `snake_case` | `results/`, `run_ce9537de/` |
-| Scripts bash | prefijo `NN_` + `snake_case` | `20_qc_nanoplot.sh` |
-| Scripts python/R | `snake_case`, verbo primero | `collect_qc_summary.py` |
-| Documentos | `snake_case` (MAYÚS = hallazgos) | `HALLAZGO_run_ce9537de.md` |
-| Metafiles | `UPPERCASE` | `README.md`, `LICENSE`, `CITATION.cff` |
-| Variables bash (config) | `UPPER_SNAKE_CASE` | `PROJECT_ROOT`, `SAMPLE_SHEET` |
-| Columnas TSV / metadata | `snake_case` | `sample_id`, `run_date` |
+El número de un guion indica su orden en el pipeline (`00`, `10`, `20`); los números
+intermedios quedan libres para agregar pasos. Un módulo de Python que se importa
+usa guion bajo porque Python no admite guion medio en `import`.
 
-**Nombre del repo:** `proyecto-<tema>-<slug>` donde `<slug>` = iniciales del
-responsable (`ecruz`, `mmartinez`) o `yalbi`. El prefijo numérico `NN_` de los
-scripts codifica el **orden del pipeline** (con huecos: 00, 10, 11, 20…).
+Nombre del repositorio según el tipo de proyecto:
 
-**Rol / ubicación:** repo primario en `~/Documents/GitHub/labbic/<rol>/<proyecto>`,
-con `<rol>` = `estudiantes` o `yalbi`.
+| Tipo | Patrón |
+|:------------------------------------------|:-------------------------------------|
+| Proyecto de investigación nuevo | `proyecto-<tema>-<responsable>` |
+| Análisis ligado a un artículo | `<autor>-<tema>-<enfermedad>` |
+| Curso o evento | `<curso>-<año>` |
 
----
+El repositorio público que acompaña a un artículo lleva todos sus nombres en inglés
+(archivos, carpetas, columnas y variables).
 
-## 4. Política de datos (FAIR + NAS/servidor)
+# 4. Datos
 
-- Los datos crudos y pesados (`fastq/fast5/pod5/bam/fasta/…`) **nunca** van en git.
-- Viven en el **NAS NASLABBIC** (copia maestra, read-only) y en el **servidor de
-  cómputo** (copia de trabajo).
-- Cada dataset se documenta como nodo **`okf/datasets/`** con: ruta NAS, ruta
-  servidor, **checksum md5** y **accession público** (SRA/ENA, GEO/ArrayExpress,
-  Zenodo/FigShare) una vez publicado.
-- Esto cumple **FAIR**: Findable (CURIEs + accession), Accessible (repositorio
-  público), Interoperable (Dublin Core/schema.org/ontologías), Reusable (CC0).
+- Los datos crudos y pesados (`fastq`, `fast5`, `pod5`, `bam`, `fasta` y similares)
+  no se suben a git.
+- La copia maestra está en el NAS del laboratorio y la copia de trabajo, en el
+  servidor de cómputo. Los respaldos se guardan en el NAS.
+- Cada conjunto de datos se describe en un nodo de `okf/datasets/` con su ubicación,
+  su suma de verificación md5 y, si ya es público, su accession (GEO, SRA, ENA,
+  ArrayExpress, Zenodo o FigShare).
+- Los archivos de más de 2 MB no se versionan. Una excepción se declara en el
+  `.gitignore` con su motivo.
+- Todo archivo versionado en `results/` debe tener un guion que lo produzca.
 
----
-
-## 5. Licenciamiento estratificado
+# 5. Licencias
 
 | Material | Licencia | Archivo |
-|----------|----------|---------|
-| Código | **MIT** | `LICENSE` |
-| Datos / metadatos | **CC0-1.0** | `LICENSE-data` |
-| Texto / figuras / conocimiento | **CC-BY-4.0** | `LICENSE-docs` |
+|:------------------------------|:-----------|:---------------|
+| Código | MIT | `LICENSE` |
+| Datos y metadatos | CC0-1.0 | `LICENSE-data` |
+| Texto, figuras y conocimiento | CC-BY-4.0 | `LICENSE-docs` |
 
-En OKF se aplica **por nodo** vía `dc:license`: nodos `Dataset` → CC0-1.0, resto de
-nodos → CC-BY-4.0.
+En OKF la licencia se declara en cada nodo con `dc:license`: CC0-1.0 en los nodos
+`Dataset` y CC-BY-4.0 en los demás. Una copia derivada (*fork*) conserva la licencia
+del proyecto original.
 
----
+# 6. Capa de conocimiento OKF
 
-## 6. Capa de conocimiento OKF (v0.1)
+La versión vigente es la v0.1.
 
-- Directorio `okf/` de archivos markdown con **YAML frontmatter**.
-- Único campo **obligatorio**: `type` (`Dataset`, `Pipeline`, `Analysis`,
-  `CellIdentity`, `OpenQuestion`, `Metric`).
-- `index.md` y `log.md` son **nombres reservados**. Los enlaces markdown entre
-  archivos forman el **grafo de conocimiento**.
-- Metadatos prefijados: `dc:` (Dublin Core) + `schema:`/`bioschemas:` +
-  `ontology:` (CURIEs resolvibles vía `https://bioregistry.io/PREFIJO:ID`).
-- Herramientas **vendorizadas en `okf/tools/`** de cada proyecto (autocontenido;
-  no hay que instalar nada). Fuente única de verdad para actualizarlas: el repo
-  `software/open-knowledge-format/`.
-  - `python3 okf/tools/okf_lint.py okf` — valida conformidad (**debe salir CONFORME**).
-  - `python3 okf/tools/generate_viewer.py okf okf-visor.html` — genera el visor.
+- Cada nodo es un archivo markdown con un bloque YAML al inicio. El único campo
+  obligatorio es `type`: `Dataset`, `Pipeline`, `Analysis`, `CellIdentity`,
+  `OpenQuestion` o `Metric`.
+- Los enlaces entre archivos forman el grafo de conocimiento.
+- Los metadatos llevan prefijo: `dc:`, `schema:`, `bioschemas:` y `ontology:`. Los
+  identificadores se escriben como `PREFIJO:ID` y se resuelven en
+  `https://bioregistry.io/PREFIJO:ID`.
+- Las herramientas se incluyen en `okf/tools/` de cada proyecto y solo necesitan
+  Python. No se editan ahí: se actualizan desde el repositorio
+  `open-knowledge-format`.
 
----
+```bash
+python3 okf/tools/okf_lint.py okf
+python3 okf/tools/generate_viewer.py okf okf-visor.html
+```
 
-## 7. Reproducibilidad y citación
+El primer comando debe responder `CONFORME`. El segundo genera un visor que se abre
+en el navegador.
 
-- **Orquestación:** `workflow/Snakefile` (Snakemake). Ejecutar con
-  `snakemake --use-conda --cores 8` o `--use-apptainer`.
-- **Entorno:** `envs/*.yml` (fijar versiones / lock) + contenedor **Apptainer**
-  (`containers/Apptainer.def` → `*.sif`, no versionado).
-- **Citación:** `CITATION.cff` generado desde `okf/index.md`. El **DOI** se acuña
-  vía **GitHub ↔ Zenodo** (los repos son **dual remote**: GitLab del lab + GitHub).
-- **Tests automatizados:** opcionales por el momento.
+La v0.2 está en revisión. Agrega reglas para convertir un `okf/` a RDF y consultarlo
+con SPARQL, y no cambia los proyectos que cumplen la v0.1.
 
----
+# 7. Reproducibilidad y citación
 
-## 8. Flujo de trabajo diario
+- **Orquestación:** `workflow/Snakefile`, con `snakemake --use-conda --cores 8`.
+- **Entorno:** `envs/*.yml` con versiones fijas y contenedor Apptainer.
+- **Citación:** `CITATION.cff`, con los mismos datos que `okf/index.md`. El DOI se
+  obtiene al conectar GitHub con Zenodo.
+- **Pruebas automatizadas:** opcionales por el momento.
 
-1. Editar en la **copia de trabajo** `~/Desktop/<proyecto>`.
-2. `./sync-to-primary.sh "mensaje"` → rsync al primario + commit (**sin push**).
-3. Validar OKF: `python3 okf/tools/okf_lint.py okf`.
-4. Revisar (`git log --oneline -3`) y `git push`.
+# 8. Repositorios y remotos
 
-**GitLab del lab:** usar **HTTPS** (el SSH/puerto 22 no responde). Autenticación =
-usuario + **Personal Access Token** (`write_repository`) como contraseña. El
-proyecto vacío debe existir antes en el GitLab web, en el grupo correcto
-(`labbic/<rol>/<slug>`).
+- Cada repositorio tiene dos remotos: `origin` es GitHub y `gitlab` es el GitLab del
+  laboratorio. Los cambios se suben a los dos.
+- La rama principal se llama `main`.
+- Los remotos usan HTTPS. El GitLab del laboratorio no acepta SSH; se entra con el
+  usuario y un Personal Access Token con permiso `write_repository`.
+- Todo repositorio nuevo es privado. Se hace público solo después de una auditoría y
+  con la aprobación de la Dra. Balderas.
 
----
+# 9. Trabajo diario
 
-## 9. Cross-links entre capas (lo que hay que mantener)
+1. Traer los cambios: `git pull`.
+2. Editar dentro del repositorio clonado.
+3. Validar la capa de conocimiento: `python3 okf/tools/okf_lint.py okf`.
+4. Revisar con `git status` y `git diff`, y hacer commit solo de los archivos propios.
+5. Subir a los dos remotos: `git push origin main` y `git push gitlab main`.
 
-- `okf/datasets/` ↔ `data/` + accession + md5
-- `okf/pipelines/` ↔ reglas del `workflow/Snakefile` + `scripts/`
-- `okf/index.md` ↔ `CITATION.cff`
+Algunos proyectos usan una copia de trabajo separada del repositorio. En ese caso
+incluyen `sync-to-primary.sh`, que copia los cambios al repositorio y hace commit sin
+subirlo.
 
----
+# 10. Correspondencia entre las dos capas
 
-*Estándar automatizado en el skill `proyecto-labbic`. Proyectos anteriores al
-estándar se migran progresivamente, no de golpe.*
+Al cambiar un elemento se revisa el otro:
+
+| En `okf/` | En el esqueleto |
+|:------------------|:-----------------------------------------------------|
+| `datasets/` | `data/`, md5 y accession |
+| `pipelines/` | reglas del `workflow/Snakefile` y guiones de `scripts/` |
+| `index.md` | `CITATION.cff` |
+
+Los proyectos anteriores a este estándar se migran uno por uno, cuando la
+Dra. Balderas lo indica.
